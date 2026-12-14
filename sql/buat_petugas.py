@@ -5,8 +5,13 @@ from dotenv import load_dotenv
 load_dotenv()
 u, pw = sys.argv[1], sys.argv[2]
 h = bcrypt.hashpw(pw.encode(), bcrypt.gensalt()).decode()
-cn = mysql.connector.connect(host=os.getenv("DB_HOST"), user=os.getenv("DB_USER"),
-    password=os.getenv("DB_PASSWORD"), database=os.getenv("DB_NAME"))
+cn = mysql.connector.connect(
+    host=os.getenv("DB_HOST", "127.0.0.1"),
+    port=int(os.getenv("DB_PORT", "3305")),
+    user=os.getenv("DB_USER"),
+    password=os.getenv("DB_PASSWORD"),
+    database=os.getenv("DB_NAME"),
+)
 cur = cn.cursor()
 cur.execute("INSERT INTO petugas (username, password_hash) VALUES (%s, %s)", (u, h))
 cn.commit(); print("petugas dibuat:", u)

@@ -4,6 +4,7 @@ Anggota: 1) ___ 2) ___ 3) ___ 4) ___
 ## 1. Rancangan basis data & integrasi (Anggota 1)
 - Tempel ERD. Tabel: anggota, buku, peminjaman, denda, petugas, log_audit (FK: peminjaman→buku/anggota, denda→peminjaman).
 - Koneksi: connection pool (size 5) lewat `.env`. Tempel `SHOW GRANTS`.
+Basis data perpus dirancang untuk kasus perpustakaan kampus, terdiri dari enam tabel: anggota, buku, peminjaman, denda, petugas, dan log_audit. Relasi foreign key: peminjaman ke buku dan anggota, serta denda ke peminjaman (satu ke satu). Mesin penyimpanan InnoDB dipakai agar mendukung transaksi dan foreign key, dan charset utf8mb4 agar karakter khusus tampil benar. Aplikasi terhubung memakai user MySQL khusus app_web yang hanya memiliki hak SELECT, INSERT, UPDATE, dan DELETE pada database perpus (tanpa DROP, ALTER, maupun GRANT OPTION). Konfigurasi koneksi dibaca dari berkas .env yang tidak disimpan di Git, dan koneksi dikelola dengan connection pool berukuran 5 sehingga tidak membuka koneksi baru pada setiap permintaan.
 
 ## 2. Fungsionalitas API & transaksi (Anggota 2)
 - Tabel endpoint (lihat `docs/openapi.yaml`). Tempel hasil `pytest -v`.
