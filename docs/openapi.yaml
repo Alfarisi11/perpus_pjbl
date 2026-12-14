@@ -1,0 +1,27 @@
+openapi: 3.0.3
+info: {title: API Perpustakaan Kampus, version: "1.0.0"}
+servers: [{url: http://127.0.0.1:5000}]
+paths:
+  /api/v1/buku:
+    get: {summary: Daftar buku (q, page, per_page), responses: {"200": {description: OK}}}
+    post: {summary: Tambah buku, responses: {"201": {description: Dibuat}, "400": {description: Input tidak valid}}}
+  /api/v1/buku/{id}:
+    get: {summary: Detail buku, responses: {"200": {description: OK}, "404": {description: Tidak ada}}}
+    put: {summary: Ubah buku, responses: {"200": {description: OK}, "404": {description: Tidak ada}}}
+    delete: {summary: Hapus buku, responses: {"204": {description: Terhapus}, "409": {description: Masih dipakai}}}
+  /api/v1/anggota:
+    get: {summary: Daftar anggota, responses: {"200": {description: OK}}}
+    post: {summary: Tambah anggota, responses: {"201": {description: Dibuat}, "409": {description: Email sudah ada}}}
+  /api/v1/anggota/{id}/riwayat:
+    get: {summary: Riwayat pinjam anggota, responses: {"200": {description: OK}}}
+  /api/v1/peminjaman:
+    get: {summary: Daftar peminjaman, responses: {"200": {description: OK}}}
+    post: {summary: "Pinjam buku (TRANSAKSI)", responses: {"201": {description: Dibuat}, "409": {description: STOK_HABIS}}}
+  /api/v1/peminjaman/{id}/kembali:
+    post: {summary: "Kembalikan buku + hitung denda (TRANSAKSI)", responses: {"200": {description: OK}, "409": {description: Sudah kembali}}}
+  /api/v1/denda:
+    get: {summary: Daftar denda, responses: {"200": {description: OK}}}
+  /api/v1/laporan/jumlah-pinjam:
+    get: {summary: "Jumlah pinjam per anggota (mode=n1 untuk versi lambat)", responses: {"200": {description: OK}}}
+  /api/v1/auth/login:
+    post: {summary: Login petugas (bcrypt), responses: {"200": {description: OK}, "401": {description: Gagal}}}
